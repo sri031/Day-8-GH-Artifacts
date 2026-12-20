@@ -43,5 +43,15 @@ jobs:
             - name: To download artifacts 
               uses: actions/download-artifact@v6
               with:
-                path:
-                    Demo-artifact               
+                name: Demo-artifact
+
+            - name: Review downloaded sometest logs 
+              run: |
+                echo " This is the Logs of smoketest"
+                cat sometest.txt
+            - name: Review docker logs 
+              run:
+                echo "This is the logs of dockerfile"
+                cat dockerlogs.txt    
+                    
+              
