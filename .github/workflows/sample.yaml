@@ -16,10 +16,10 @@ jobs:
               with:
                 context: . 
                 push: false 
-                tags: v${{github.run_number}} ${{github.actor_id}}
+                tags: v${{github.run_number}}"."${{github.actor_id}}
             - name: To Run Dockerfile 
               run: 
-                docker run -d -p 5000:5000 --name srikumar v${{github.run_number}} ${{github.actor_id}}
+                docker run -d -p 5000:5000 --name srikumar v${{github.run_number}}${{github.actor_id}}
             - name: Run smoke Test
               run: |
                curl http://localhost:5000 > sometest.txt
@@ -36,6 +36,7 @@ jobs:
                    dockerlogs.txt
 
     To-download-artifacts:
+        needs: To-Build-application
         runs-on: ubuntu-latest
         steps:
             - name: To download artifacts 
