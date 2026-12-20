@@ -22,6 +22,7 @@ jobs:
                 docker run -d -p 5000:5000 --name srikumar v${{github.run_number}}.${{github.actor_id}}
             - name: Run smoke Test
               run: |
+               sleep 5
                curl http://localhost:5000 > sometest.txt
                curl http://localhost:5000/health >>sometest.txt
             - name: To get docker logs 
