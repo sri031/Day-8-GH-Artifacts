@@ -1,0 +1,47 @@
+name: Build the python application
+on: push
+jobs:
+    Build-cache-demo-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v6
+            - name: setup Python
+              uses: actions/setup-python@v7
+              with:
+                python-version: '3.13'
+            - name: cache dependencies
+              id: cache-demo
+              uses: actions/cache@v6
+              with:
+                path: ~/.cache/pip
+                key: ${{runner.os}}
+            - name: Display cache status
+              run: |
+                echo "cache-hit: ${{steps.cache-demo.outputs.cache-hit}}" 
+            - name: Install Dependencies 
+              run:
+                pip install -r requirements.txt 
+                
+    Build-cache-test-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout code
+              uses: actions/checkout@v6
+            - name: setup Python
+              uses: actions/setup-python@v7
+              with:
+                python-version: '3.13'
+            - name: cache dependencies
+              id: cache-demo
+              uses: actions/cache@v6
+              with:
+                path: ~/.cache/pip
+                key: ${{runner.os}}
+            - name: Display cache status
+              run: |
+                echo "cache-hit: ${{steps.cache-demo.outputs.cache-hit}}" 
+            - name: Install Dependencies 
+              run:
+                pip install -r requirements.txt                  
+                
