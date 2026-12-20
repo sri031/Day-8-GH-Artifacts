@@ -1,0 +1,45 @@
+name: GH Actions Artifacts Demo
+on: 
+    push:
+
+env:
+    docker_userid: sri032
+    application_name: demo-app        
+jobs:
+    To-Build-application:
+        runs-on: ubuntu-latest
+        steps:
+            - name: TO checkout code
+              uses: actions/checkout@v6
+            - name: Docker build 
+              uses: docker/build-push-action@v6
+              with:
+                context: . 
+                push: false 
+                tags: v${{github.run_number}} ${{github.actor_id}}
+            - name: To Run Dockerfile 
+              run: 
+                docker run -d -p 5000:5000 --name srikumar v${{github.run_number}} ${{github.actor_id}}
+            - name: Run smoke Test
+              run: |
+               curl http://localhost:5000 > sometest.txt
+               curl http://localhost:5000/health >>sometest.txt
+            - name: To get docker logs 
+              run:
+                docker logs srikumar >> dockerlogs.txt
+            - name: Upload Artifacts 
+              uses: actions/upload-artifact@v6
+              with: 
+                name: Demo-artifact
+                path:
+                   sometest.txt 
+                   dockerlogs.txt
+
+    To-download-artifacts:
+        runs-on: ubuntu-latest
+        steps:
+            - name: To download artifacts 
+              uses: actions/download-artifact@v6
+              with:
+                path:
+                    Demo-artifact               
