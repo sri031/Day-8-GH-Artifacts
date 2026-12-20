@@ -50,7 +50,7 @@ jobs:
                 echo " This is the Logs of smoketest"
                 cat sometest.txt
             - name: Review docker logs 
-              run:
+              run: |
                 echo "This is the logs of dockerfile"
                 cat dockerlogs.txt    
                     
