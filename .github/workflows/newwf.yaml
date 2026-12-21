@@ -1,47 +1,33 @@
-name: Build the python application
-on: push
+name: To Practice Matrix Strategy 
+on: push 
 jobs:
-    Build-cache-demo-job:
-        runs-on: ubuntu-latest
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v6
-            - name: setup Python
-              uses: actions/setup-python@v7
-              with:
-                python-version: '3.13'
-            - name: cache dependencies
-              id: cache-demo
-              uses: actions/cache@v6
-              with:
-                path: ~/.cache/pip
-                key: ${{runner.os}}
-            - name: Display cache status
-              run: |
-                echo "cache-hit: ${{steps.cache-demo.outputs.cache-hit}}" 
-            - name: Install Dependencies 
-              run:
-                pip install -r requirements.txt 
-                
-    Build-cache-test-job:
-        runs-on: ubuntu-latest
-        steps:
-            - name: checkout code
-              uses: actions/checkout@v6
-            - name: setup Python
-              uses: actions/setup-python@v7
-              with:
-                python-version: '3.13'
-            - name: cache dependencies
-              id: cache-demo
-              uses: actions/cache@v6
-              with:
-                path: ~/.cache/pip
-                key: ${{runner.os}}
-            - name: Display cache status
-              run: |
-                echo "cache-hit: ${{steps.cache-demo.outputs.cache-hit}}" 
-            - name: Install Dependencies 
-              run:
-                pip install -r requirements.txt                  
-                
+  Working-on-matrix-strategy:
+    strategy:
+      matrix:
+        os: 
+          - "windows-latest"
+          - "ubuntu-latest"
+        python-version:
+          -  3.11
+          -  3.12
+          -  3.13
+    runs-on: ${{matrix.os}}
+    steps:
+      - name: checkout code
+        uses: actions/checkout@v4
+      - name: setup python
+        uses: actions/setup-python@v4
+      - name: Print os and python version 
+        run: | 
+         echo " This application is runnin on ${{matrix.os}} with python version ${{matrix.python-version}}"    
+      - name: To install dependencies 
+        run: pip install -r requirements.txt 
+      - name: To Run Smoke Test
+        run:
+          curl http://localhost:5000
+      - name: Print runner and python details 
+        run: |
+          echo "Runner OS version: ${{runner.os}}
+          echo "python version: ${{matrix.python-version}}"
+          python --version    
+      
